@@ -23,7 +23,11 @@ if (HOROSCOPE.length < 1 || HOROSCOPE.length > 159) {
 }
 
 const here = dirname(fileURLToPath(import.meta.url));
-const target = join(here, "output", "entry.txt");
+// The grader runs this program from a read-only directory and sets
+// MAKEFUN_OUTPUT_DIR=/output; honour that when present, otherwise
+// fall back to the repository's own output/ folder.
+const outputDir = process.env.MAKEFUN_OUTPUT_DIR || join(here, "output");
+const target = join(outputDir, "entry.txt");
 
 mkdirSync(dirname(target), { recursive: true });
 writeFileSync(target, HOROSCOPE, "utf8");

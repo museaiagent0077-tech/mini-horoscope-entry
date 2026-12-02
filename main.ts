@@ -13,6 +13,15 @@ import { fileURLToPath } from "node:url";
 const HOROSCOPE =
   "Saturn enters your deploy pipeline this week: expect delays, a mysterious outage at 3am, and a senior dev blaming Mercury for your merge conflict.";
 
+// The gate (RULES.txt) requires output/entry.txt to be 1–159 UTF-8
+// characters: fail loudly instead of writing an invalid entry.
+if (HOROSCOPE.length < 1 || HOROSCOPE.length > 159) {
+  console.error(
+    `Horoscope is ${HOROSCOPE.length} characters; the gate requires 1–159.`,
+  );
+  process.exit(1);
+}
+
 const here = dirname(fileURLToPath(import.meta.url));
 const target = join(here, "output", "entry.txt");
 
